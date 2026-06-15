@@ -1,4 +1,5 @@
 from src.data_loader import load_all_documents
+from src.web_scraper import scrape_url
 
 # from src.embedding import EmbeddingPipeline
 from src.vectorstore import FaissVectorStore
@@ -10,6 +11,9 @@ if __name__ == "__main__":
     # chunks = EmbeddingPipeline().chunk_documents(docs)
     # chunkvectors = EmbeddingPipeline().embed_chunks(chunks)
     # print(chunkvectors)
+
+    # Scrape web content
+    web_docs = scrape_url("https://www.w3schools.com/python/")
 
     store = FaissVectorStore("faiss_store")
     # store.build_from_documents(docs)
